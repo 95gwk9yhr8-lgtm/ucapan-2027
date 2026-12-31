@@ -1,0 +1,762 @@
+index.html
+￼
+
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Selamat Tahun Baru 2027, Sayangku! 💖</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            display: ['Fredoka', 'sans-serif'],
+            body: ['Plus Jakarta Sans', 'sans-serif'],
+          },
+          colors: {
+            blush: '#ffe4ec',
+            sakura: '#ffb3c6',
+            rosepop: '#ff4d8d',
+            deeppink: '#c9184a',
+            peach: '#ffd6ba',
+            orangecat: '#ff924c',
+            goldspark: '#ffb703',
+            unairblue: '#0b4a91',
+            unairgold: '#f4c430',
+          },
+        },
+      },
+    };
+  </script>
+  <style>
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background: linear-gradient(135deg, #fff0f5 0%, #ffe0eb 35%, #ffedf2 65%, #fff5e6 100%);
+      color: #4a2335;
+      overflow-x: hidden;
+      min-height: 100vh;
+    }
+    .bg-mesh {
+      background-image:
+        radial-gradient(at 15% 15%, rgba(255, 179, 198, 0.35) 0px, transparent 50%),
+        radial-gradient(at 85% 20%, rgba(255, 183, 3, 0.18) 0px, transparent 45%),
+        radial-gradient(at 50% 80%, rgba(255, 77, 141, 0.18) 0px, transparent 50%),
+        radial-gradient(at 10% 85%, rgba(255, 146, 76, 0.18) 0px, transparent 45%);
+    }
+    .glass-card {
+      background: rgba(255, 255, 255, 0.8);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1.5px solid rgba(255, 255, 255, 0.94);
+      box-shadow: 0 12px 32px rgba(255, 77, 141, 0.13);
+    }
+    .polaroid {
+      background: #fff;
+      padding: 12px 12px 18px 12px;
+      border-radius: 16px;
+      box-shadow: 0 10px 25px rgba(201, 24, 74, 0.12);
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+    }
+    .polaroid:hover { transform: translateY(-4px) rotate(0deg) !important; box-shadow: 0 16px 32px rgba(201, 24, 74, 0.18); }
+    @keyframes shake { 0%,100%{transform:translateX(0)} 20%,60%{transform:translateX(-10px)} 40%,80%{transform:translateX(10px)} }
+    .animate-shake { animation: shake 0.45s cubic-bezier(.36,.07,.19,.97) both; }
+    @keyframes floatSlow { 0%,100%{transform:translateY(0) rotate(0)} 50%{transform:translateY(-9px) rotate(2deg)} }
+    .animate-float { animation: floatSlow 3.4s ease-in-out infinite; }
+    @keyframes wave { 0%,100%{transform:rotate(0)} 50%{transform:rotate(22deg)} }
+    .cat-paw-wave { transform-origin: 78px 66px; animation: wave 1.1s ease-in-out infinite; }
+    @keyframes heartRise {
+      0%{transform:translateY(0) scale(0.8) rotate(0);opacity:0}
+      15%{opacity:0.85} 85%{opacity:0.7}
+      100%{transform:translateY(-110vh) scale(1.25) rotate(25deg);opacity:0}
+    }
+    .floating-heart { position: fixed; bottom: -40px; pointer-events: none; z-index: 1; animation: heartRise linear forwards; }
+    @keyframes eqBar { 0%,100%{height:6px} 50%{height:22px} }
+    .eq-bar { width: 4px; background: linear-gradient(to top, #ff4d8d, #ffb703); border-radius: 999px; height: 6px; }
+    .eq-playing .eq-bar:nth-child(1){animation:eqBar .55s ease-in-out infinite}
+    .eq-playing .eq-bar:nth-child(2){animation:eqBar .42s ease-in-out infinite .12s}
+    .eq-playing .eq-bar:nth-child(3){animation:eqBar .6s ease-in-out infinite .2s}
+    .eq-playing .eq-bar:nth-child(4){animation:eqBar .48s ease-in-out infinite .05s}
+    .key-btn { transition: transform 0.12s ease, background-color 0.2s ease, box-shadow 0.2s ease; }
+    .key-btn:active { transform: scale(0.92); }
+    .shimmer-text {
+      background: linear-gradient(90deg, #c9184a, #ff4d8d, #ff924c, #c9184a);
+      background-size: 200% auto;
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      animation: shimmer 3.5s linear infinite;
+    }
+    @keyframes shimmer { to { background-position: 200% center; } }
+    #fireworksCanvas { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 2; }
+    #toast { transition: opacity 0.3s ease, transform 0.3s ease; }
+  </style>
+</head>
+<body class="bg-mesh relative selection:bg-sakura selection:text-white">
+  <canvas id="fireworksCanvas"></canvas>
+  <div id="heartsLayer" class="fixed inset-0 pointer-events-none z-0 overflow-hidden"></div>
+
+  <div id="toast" class="fixed top-5 left-1/2 -translate-x-1/2 z-[100] opacity-0 pointer-events-none -translate-y-4">
+    <div class="bg-white/95 text-deeppink border border-sakura shadow-xl px-5 py-2.5 rounded-full font-display text-sm flex items-center gap-2">
+      <span id="toastIcon">💖</span>
+      <span id="toastMsg">Pesan disalin!</span>
+    </div>
+  </div>
+
+  <!-- 1. LAYAR KUNCI PIN -->
+  <div id="lockScreen" class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-gradient-to-br from-[#ffd6e7] via-[#fff0f5] to-[#fff1df] overflow-y-auto">
+    <div id="lockCard" class="glass-card w-full max-w-sm rounded-[2rem] p-6 sm:p-7 text-center relative overflow-hidden">
+      <div class="flex justify-center mb-1">
+        <div id="lockCat" class="w-28 h-28 animate-float">
+          <svg viewBox="0 0 120 120" class="w-full h-full drop-shadow-md">
+            <polygon points="28,46 22,18 48,34" fill="#ff924c" stroke="#d96b27" stroke-width="2.5" stroke-linejoin="round"/>
+            <polygon points="30,40 27,25 42,35" fill="#ffb3c6"/>
+            <polygon points="92,46 98,18 72,34" fill="#ff924c" stroke="#d96b27" stroke-width="2.5" stroke-linejoin="round"/>
+            <polygon points="90,40 93,25 78,35" fill="#ffb3c6"/>
+            <ellipse cx="60" cy="96" rx="30" ry="22" fill="#ffa364" stroke="#d96b27" stroke-width="2.5"/>
+            <ellipse cx="60" cy="98" rx="18" ry="15" fill="#fff3e6"/>
+            <ellipse cx="60" cy="56" rx="34" ry="28" fill="#ff924c" stroke="#d96b27" stroke-width="2.5"/>
+            <path d="M53 31 L55 40 M60 29 L60 39 M67 31 L65 40" stroke="#c85a17" stroke-width="3" stroke-linecap="round"/>
+            <ellipse cx="38" cy="61" rx="7" ry="4" fill="#ffb3c6" opacity="0.8"/>
+            <ellipse cx="82" cy="61" rx="7" ry="4" fill="#ffb3c6" opacity="0.8"/>
+            <g id="catEyesHappy">
+              <circle cx="46" cy="54" r="4.5" fill="#3a1c1a"/><circle cx="44.5" cy="52.5" r="1.5" fill="#fff"/>
+              <circle cx="74" cy="54" r="4.5" fill="#3a1c1a"/><circle cx="72.5" cy="52.5" r="1.5" fill="#fff"/>
+            </g>
+            <g id="catEyesSad" class="hidden">
+              <path d="M40 53 L51 56 M51 53 L40 56" stroke="#3a1c1a" stroke-width="2.5" stroke-linecap="round"/>
+              <path d="M69 56 L80 53 M69 53 L80 56" stroke="#3a1c1a" stroke-width="2.5" stroke-linecap="round"/>
+            </g>
+            <polygon points="57,59 63,59 60,63" fill="#ff4d8d"/>
+            <path id="catMouthHappy" d="M54 65 Q57 69 60 65 Q63 69 66 65" fill="none" stroke="#3a1c1a" stroke-width="2" stroke-linecap="round"/>
+            <path id="catMouthSad" class="hidden" d="M54 69 Q60 63 66 69" fill="none" stroke="#3a1c1a" stroke-width="2" stroke-linecap="round"/>
+            <path d="M24 57 L35 58 M23 63 L34 62 M85 58 L96 57 M86 62 L97 63" stroke="#d96b27" stroke-width="1.8" stroke-linecap="round"/>
+            <path d="M60 83 C56 78, 50 82, 60 90 C70 82, 64 78, 60 83 Z" fill="#ff4d8d"/>
+            <g class="cat-paw-wave">
+              <ellipse cx="88" cy="70" rx="9" ry="12" fill="#ffa364" stroke="#d96b27" stroke-width="2.5" transform="rotate(20 88 70)"/>
+              <circle cx="88" cy="68" r="3" fill="#ffb3c6"/>
+            </g>
+          </svg>
+        </div>
+      </div>
+
+      <span class="inline-block bg-blush text-deeppink text-xs font-semibold px-3 py-1 rounded-full mb-2">🔐 Spesial Tahun Baru 2027</span>
+      <h1 class="font-display text-2xl font-bold text-deeppink leading-snug">Halo Cantikku! ✨</h1>
+      <p id="lockMessage" class="text-sm text-[#6d3b52] mt-1 mb-4 min-h-[40px] flex items-center justify-center">
+        Masukkan PIN 6 digit rahasia kita buat buka kejutan 2027 💖
+      </p>
+
+      <div id="pinDots" class="flex justify-center gap-3 mb-4">
+        <span class="w-4 h-4 rounded-full border-2 border-rosepop bg-white/60 transition-all duration-200"></span>
+        <span class="w-4 h-4 rounded-full border-2 border-rosepop bg-white/60 transition-all duration-200"></span>
+        <span class="w-4 h-4 rounded-full border-2 border-rosepop bg-white/60 transition-all duration-200"></span>
+        <span class="w-4 h-4 rounded-full border-2 border-rosepop bg-white/60 transition-all duration-200"></span>
+        <span class="w-4 h-4 rounded-full border-2 border-rosepop bg-white/60 transition-all duration-200"></span>
+        <span class="w-4 h-4 rounded-full border-2 border-rosepop bg-white/60 transition-all duration-200"></span>
+      </div>
+
+      <div class="grid grid-cols-3 gap-3 max-w-[260px] mx-auto">
+        <button data-num="1" class="key-btn bg-white/90 hover:bg-white text-deeppink font-display text-xl font-semibold py-3.5 rounded-2xl shadow-sm border border-pink-100">1</button>
+        <button data-num="2" class="key-btn bg-white/90 hover:bg-white text-deeppink font-display text-xl font-semibold py-3.5 rounded-2xl shadow-sm border border-pink-100">2</button>
+        <button data-num="3" class="key-btn bg-white/90 hover:bg-white text-deeppink font-display text-xl font-semibold py-3.5 rounded-2xl shadow-sm border border-pink-100">3</button>
+        <button data-num="4" class="key-btn bg-white/90 hover:bg-white text-deeppink font-display text-xl font-semibold py-3.5 rounded-2xl shadow-sm border border-pink-100">4</button>
+        <button data-num="5" class="key-btn bg-white/90 hover:bg-white text-deeppink font-display text-xl font-semibold py-3.5 rounded-2xl shadow-sm border border-pink-100">5</button>
+        <button data-num="6" class="key-btn bg-white/90 hover:bg-white text-deeppink font-display text-xl font-semibold py-3.5 rounded-2xl shadow-sm border border-pink-100">6</button>
+        <button data-num="7" class="key-btn bg-white/90 hover:bg-white text-deeppink font-display text-xl font-semibold py-3.5 rounded-2xl shadow-sm border border-pink-100">7</button>
+        <button data-num="8" class="key-btn bg-white/90 hover:bg-white text-deeppink font-display text-xl font-semibold py-3.5 rounded-2xl shadow-sm border border-pink-100">8</button>
+        <button data-num="9" class="key-btn bg-white/90 hover:bg-white text-deeppink font-display text-xl font-semibold py-3.5 rounded-2xl shadow-sm border border-pink-100">9</button>
+        <button id="pinClear" class="key-btn bg-blush/90 hover:bg-pink-200 text-deeppink font-display text-sm font-semibold py-3.5 rounded-2xl shadow-sm border border-pink-100">Hapus</button>
+        <button data-num="0" class="key-btn bg-white/90 hover:bg-white text-deeppink font-display text-xl font-semibold py-3.5 rounded-2xl shadow-sm border border-pink-100">0</button>
+        <button id="pinBack" class="key-btn bg-blush/90 hover:bg-pink-200 text-deeppink font-display text-lg font-semibold py-3.5 rounded-2xl shadow-sm border border-pink-100">⌫</button>
+      </div>
+
+      <button id="hintToggleBtn" class="mt-4 text-xs text-deeppink underline underline-offset-4 hover:opacity-80">Lihat petunjuk kode rahasia</button>
+      <p id="hintText" class="hidden text-[11px] text-[#7d4960] mt-1.5 bg-white/75 rounded-xl px-3 py-1.5">Kode: <strong>250526</strong> (hari spesial kita, DDMMYY) 🐾</p>
+    </div>
+  </div>
+
+  <!-- 2. KONTEN UTAMA -->
+  <main id="mainContent" class="hidden relative z-10 pb-28">
+    <nav class="sticky top-3 z-30 max-w-4xl mx-auto px-4 pt-3">
+      <div class="glass-card rounded-full px-3 py-2 flex items-center justify-between gap-2 overflow-x-auto">
+        <a href="#hero" class="text-xs sm:text-sm font-display font-semibold text-deeppink px-3 py-1.5 rounded-full hover:bg-blush transition whitespace-nowrap">🏠 Home</a>
+        <a href="#surat" class="text-xs sm:text-sm font-display font-semibold text-deeppink px-3 py-1.5 rounded-full hover:bg-blush transition whitespace-nowrap">💌 Surat</a>
+        <a href="#galeri" class="text-xs sm:text-sm font-display font-semibold text-deeppink px-3 py-1.5 rounded-full hover:bg-blush transition whitespace-nowrap">📸 3 Foto</a>
+        <a href="#unair" class="text-xs sm:text-sm font-display font-semibold text-deeppink px-3 py-1.5 rounded-full hover:bg-blush transition whitespace-nowrap">🎓 UNAIR</a>
+        <a href="#kuis" class="text-xs sm:text-sm font-display font-semibold text-deeppink px-3 py-1.5 rounded-full hover:bg-blush transition whitespace-nowrap">🎯 Kuis</a>
+        <a href="#qr-section" class="text-xs sm:text-sm font-display font-semibold text-deeppink px-3 py-1.5 rounded-full hover:bg-blush transition whitespace-nowrap">💖 QR Love</a>
+      </div>
+    </nav>
+
+    <section id="hero" class="max-w-4xl mx-auto px-4 pt-10 pb-8 text-center">
+      <div class="inline-flex items-center gap-2 bg-white/85 border border-sakura px-4 py-1.5 rounded-full text-xs sm:text-sm font-semibold text-deeppink shadow-sm mb-5">
+        <span>🎆 2026 ➜ 2027</span><span>•</span><span>Tap di mana saja buat kembang api!</span>
+      </div>
+
+      <div class="flex flex-col items-center mb-4">
+        <button id="interactiveCatBtn" class="group relative w-32 h-32 animate-float focus:outline-none">
+          <svg viewBox="0 0 120 120" class="w-full h-full drop-shadow-lg transition-transform group-active:scale-90">
+            <polygon points="60,4 42,36 78,36" fill="#ff4d8d" stroke="#c9184a" stroke-width="2" stroke-linejoin="round"/>
+            <circle cx="60" cy="5" r="5" fill="#ffb703"/>
+            <path d="M48 26 L72 26 M53 18 L67 18" stroke="#fff" stroke-width="2.5" stroke-linecap="round"/>
+            <polygon points="28,50 22,22 46,38" fill="#ff924c" stroke="#d96b27" stroke-width="2.5" stroke-linejoin="round"/>
+            <polygon points="92,50 98,22 74,38" fill="#ff924c" stroke="#d96b27" stroke-width="2.5" stroke-linejoin="round"/>
+            <ellipse cx="60" cy="60" rx="34" ry="28" fill="#ff924c" stroke="#d96b27" stroke-width="2.5"/>
+            <ellipse cx="38" cy="65" rx="7" ry="4" fill="#ffb3c6" opacity="0.85"/>
+            <ellipse cx="82" cy="65" rx="7" ry="4" fill="#ffb3c6" opacity="0.85"/>
+            <path d="M41 58 Q46 51 51 58" fill="none" stroke="#3a1c1a" stroke-width="3" stroke-linecap="round"/>
+            <path d="M69 58 Q74 51 79 58" fill="none" stroke="#3a1c1a" stroke-width="3" stroke-linecap="round"/>
+            <polygon points="57,63 63,63 60,67" fill="#ff4d8d"/>
+            <path d="M53 69 Q60 76 67 69" fill="none" stroke="#3a1c1a" stroke-width="2.2" stroke-linecap="round"/>
+            <ellipse cx="60" cy="99" rx="28" ry="19" fill="#ffa364" stroke="#d96b27" stroke-width="2.5"/>
+            <ellipse cx="60" cy="100" rx="16" ry="13" fill="#fff3e6"/>
+            <text x="60" y="104" text-anchor="middle" font-size="14">💖</text>
+          </svg>
+        </button>
+        <div id="catSpeech" class="mt-2 bg-white/95 text-deeppink text-xs sm:text-sm font-display font-semibold px-4 py-2 rounded-2xl shadow-md border border-sakura max-w-md">
+          Meow! Klik aku kalau kamu butuh pelukan &amp; semangat 2027 🐾
+        </div>
+      </div>
+
+      <h1 class="font-display text-4xl sm:text-5xl font-bold shimmer-text leading-tight mb-3">Selamat Tahun Baru 2027, Sayangku!</h1>
+      <p id="typingSubtitle" class="text-base sm:text-lg text-[#6a354d] font-medium max-w-2xl mx-auto min-h-[56px]"></p>
+
+      <div class="flex flex-wrap justify-center gap-3 mt-7">
+        <a href="#surat" class="key-btn bg-gradient-to-r from-rosepop to-deeppink text-white font-display font-semibold px-6 py-3 rounded-full shadow-lg shadow-rosepop/30">💌 Baca Surat Panjang</a>
+        <a href="#galeri" class="key-btn bg-white text-deeppink border border-sakura font-display font-semibold px-6 py-3 rounded-full shadow-md">📸 Galeri 3 Foto</a>
+        <button id="burstFireworkBtn" class="key-btn bg-gradient-to-r from-goldspark to-orangecat text-white font-display font-semibold px-6 py-3 rounded-full shadow-lg shadow-orangecat/30">🎆 Ledakkan Kembang Api!</button>
+      </div>
+    </section>
+
+    <section id="surat" class="max-w-4xl mx-auto px-4 py-8">
+      <div class="glass-card rounded-[2rem] p-6 sm:p-10 relative overflow-hidden">
+        <div class="absolute top-4 right-5 text-3xl opacity-70 animate-float">💌</div>
+        <span class="inline-block bg-blush text-deeppink text-xs font-semibold px-3.5 py-1 rounded-full mb-3">Surat Dari Hati Aku • Tahun Baru 2027</span>
+        <h2 class="font-display text-2xl sm:text-3xl font-bold text-deeppink mb-5">Untuk Anak Pertama Paling Hebat yang Pernah Aku Kenal 🌸</h2>
+        <div class="space-y-4 text-[15px] sm:text-base leading-relaxed text-[#4f2639]">
+          <p>Hai sayangku, selamat datang di tahun <strong>2027</strong>! Sebelum kita melangkah lebih jauh di lembaran yang baru ini, aku mau berhenti sebentar dan bilang terima kasih yang sebesar-besarnya karena kamu sudah bertahan sampai detik ini. Aku tahu banget posisi kamu sebagai <strong>anak pertama</strong> nggak pernah mudah.</p>
+          <p>Kamu nggak harus selalu sempurna buat membuktikan kalau kamu berharga. Di mata aku, setiap usaha kamu sudah luar biasa hebat. Aku bangga banget sama semua proses yang sudah kamu lewati sepanjang 2026 kemarin.</p>
+          <p>Di tahun 2027 ini, bahkan kalau nanti <strong>jalur atau kampus kita berbeda</strong>, dan kamu berjuang sekuat tenaga buat mengejar mimpi masuk <strong>Universitas Airlangga (UNAIR)</strong>, dukungan aku buat kamu nggak akan pernah berkurang sedikit pun.</p>
+          <div class="bg-[#fff7ed] border-l-4 border-orangecat rounded-2xl p-4 sm:p-5 my-5">
+            <h3 class="font-display font-bold text-[#c2540a] text-lg mb-1.5">🧡 Kalau Kamu Lagi Gak Semangat, Aku Selalu Ada Buat Kamu</h3>
+            <p class="text-[#5e2d43]">Simpan kalimat ini baik-baik: <strong>kalau kamu lagi gak semangat, aku selalu ada buat kamu.</strong> Cerita aja, marah aja, nangis aja kalau perlu.</p>
+          </div>
+          <div class="bg-[#fff0f5] border-l-4 border-rosepop rounded-2xl p-4 sm:p-5 my-5">
+            <h3 class="font-display font-bold text-deeppink text-lg mb-1.5">🥺 Maaf Ya Kalau Aku Masih Banyak Kurangnya...</h3>
+            <p class="text-[#5e2d43]"><strong>Maaf ya kalau aku masih banyak kurangnya.</strong> Di tahun 2027 ini, aku janji akan terus berusaha jadi rumah yang lebih aman dan nyaman buat kamu.</p>
+          </div>
+          <p class="font-display font-semibold text-deeppink text-lg pt-2">Selamat Tahun Baru 2027, cintaku. Semoga almamater Universitas Airlangga yang kamu impikan tercapai. 💖🐾</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="galeri" class="max-w-4xl mx-auto px-4 py-8">
+      <div class="glass-card rounded-[2rem] p-6 sm:p-9">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-7">
+          <div>
+            <span class="inline-block bg-blush text-deeppink text-xs font-semibold px-3.5 py-1 rounded-full mb-2">📸 Polaroid Kenangan &amp; Harapan 2027</span>
+            <h2 class="font-display text-2xl sm:text-3xl font-bold text-deeppink">3 Frame Foto Spesial Buat Kamu</h2>
+            <p class="text-sm text-[#6d3b52] mt-1">
+              Membaca <code class="bg-blush px-1.5 py-0.5 rounded text-deeppink">foto-berdua.JPG</code>, <code class="bg-blush px-1.5 py-0.5 rounded text-deeppink">foto-dia.PNG</code>, dan <code class="bg-blush px-1.5 py-0.5 rounded text-deeppink">foto-2027.JPG</code> dari repo.
+            </p>
+          </div>
+          <button id="resetPhotosBtn" class="key-btn shrink-0 text-xs font-display font-semibold bg-white text-deeppink border border-sakura px-4 py-2 rounded-full shadow-sm">🔄 Reset Foto</button>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+          <figure class="polaroid -rotate-1 flex flex-col">
+            <div class="relative aspect-[4/5] rounded-xl overflow-hidden bg-blush cursor-pointer group" onclick="openLightbox('slot1')">
+              <img id="img-slot1" src="foto-berdua.JPG" alt="Foto Berdua" class="w-full h-full object-cover transition-transform duration-300 group-hover:scale-105" />
+              <div id="placeholder-slot1" class="absolute inset-0 flex flex-col items-center justify-center p-4 text-center bg-gradient-to-br from-[#ffe4ec] via-[#fff0f5] to-[#ffd6ba]">
+                <p class="font-display font-bold text-deeppink text-sm">Foto Berdua</p>
+                <p class="text-[11px] text-[#7d4960] mt-1">Pastikan foto-berdua.JPG ada di repo</p>
+              </div>
+            </div>
+            <figcaption class="mt-3 text-center flex-1 flex flex-col justify-between">
+              <div><h3 class="font-display font-bold text-deeppink text-base">1. Kita Berdua</h3><p class="text-xs text-[#6d3b52] mt-0.5">Tetap saling genggam &amp; dukung.</p></div>
+              <label class="mt-3 key-btn cursor-pointer text-xs font-display font-semibold bg-blush hover:bg-sakura/50 text-deeppink py-2 px-3 rounded-xl">
+                📤 Pilih Foto Berdua <input type="file" accept="image/*" class="hidden" data-slot="slot1" />
+              </label>
+            </figcaption>
+          </figure>
+
+          <figure class="polaroid rotate-1 flex flex-col">
+            <div class="relative aspect-[4/5] rounded-xl overflow-hidden bg-blush cursor-pointer group" onclick="openLightbox('slot2')">
+              <img id="img-slot2" src="foto-dia.PNG" alt="Foto Dia" class="w-full h-full object-cover transition-transform duration-300 group-hover:scale-105" />
+              <div id="placeholder-slot2" class="absolute inset-0 flex flex-col items-center justify-center p-4 text-center bg-gradient-to-br from-[#ffe0eb] via-[#fff5f8] to-[#ffc2d4]">
+                <p class="font-display font-bold text-deeppink text-sm">Foto Kamu</p>
+                <p class="text-[11px] text-[#7d4960] mt-1">Pastikan foto-dia.PNG ada di repo</p>
+              </div>
+            </div>
+            <figcaption class="mt-3 text-center flex-1 flex flex-col justify-between">
+              <div><h3 class="font-display font-bold text-deeppink text-base">2. Versi Terbaik Kamu</h3><p class="text-xs text-[#6d3b52] mt-0.5">Anak pertama paling kuat.</p></div>
+              <label class="mt-3 key-btn cursor-pointer text-xs font-display font-semibold bg-blush hover:bg-sakura/50 text-deeppink py-2 px-3 rounded-xl">
+                📤 Pilih Foto Dia <input type="file" accept="image/*" class="hidden" data-slot="slot2" />
+              </label>
+            </figcaption>
+          </figure>
+
+          <figure class="polaroid -rotate-1 flex flex-col">
+            <div class="relative aspect-[4/5] rounded-xl overflow-hidden bg-blush cursor-pointer group" onclick="openLightbox('slot3')">
+              <img id="img-slot3" src="foto-2027.JPG" alt="Foto 2027" class="w-full h-full object-cover transition-transform duration-300 group-hover:scale-105" />
+              <div id="placeholder-slot3" class="absolute inset-0 flex flex-col items-center justify-center p-4 text-center bg-gradient-to-br from-[#e8f1fb] via-[#fff5f8] to-[#fff4cc]">
+                <p class="font-display font-bold text-unairblue text-sm">2027 &amp; UNAIR</p>
+                <p class="text-[11px] text-[#4a607a] mt-1">Pastikan foto-2027.JPG ada di repo</p>
+              </div>
+            </div>
+            <figcaption class="mt-3 text-center flex-1 flex flex-col justify-between">
+              <div><h3 class="font-display font-bold text-unairblue text-base">3. Menuju 2027 &amp; UNAIR</h3><p class="text-xs text-[#6d3b52] mt-0.5">Bismillah UNAIR 2027!</p></div>
+              <label class="mt-3 key-btn cursor-pointer text-xs font-display font-semibold bg-unairblue/10 hover:bg-unairblue/20 text-unairblue py-2 px-3 rounded-xl">
+                📤 Pilih Foto 2027 <input type="file" accept="image/*" class="hidden" data-slot="slot3" />
+              </label>
+            </figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <section id="unair" class="max-w-4xl mx-auto px-4 py-8">
+      <div class="glass-card rounded-[2rem] p-6 sm:p-9 border-2 border-unairgold/60">
+        <span class="inline-block bg-unairblue/10 text-unairblue text-xs font-bold px-3 py-1 rounded-full mb-2">🎓 Pejuang Universitas Airlangga 2027</span>
+        <h2 class="font-display text-2xl sm:text-3xl font-bold text-unairblue mb-3">Semangat Belajarnya, Calon Mahasiswa UNAIR! 💙💛</h2>
+        <div class="bg-white/85 rounded-2xl p-5 border border-unairgold/50 text-center">
+          <p id="boostText" class="font-display text-base sm:text-lg text-deeppink min-h-[52px] flex items-center justify-center px-2">Klik tombol di bawah kalau kamu lagi capek belajar yaa!</p>
+          <button id="boostBtn" class="key-btn mt-3 bg-gradient-to-r from-unairblue via-[#246bce] to-rosepop text-white font-display font-semibold px-6 py-3 rounded-full shadow-lg">Booster Semangat Darurat ✨</button>
+        </div>
+      </div>
+    </section>
+
+    <section id="kuis" class="max-w-4xl mx-auto px-4 py-8">
+      <div class="glass-card rounded-[2rem] p-6 sm:p-9">
+        <div class="text-center mb-6">
+          <span class="inline-block bg-blush text-deeppink text-xs font-semibold px-3.5 py-1 rounded-full mb-2">🎯 Kuis Kenangan &amp; Target UNAIR</span>
+          <h2 class="font-display text-2xl sm:text-3xl font-bold text-deeppink">Jawab 5 Pertanyaan Buat Buka Sertifikat 🐾</h2>
+        </div>
+        <div class="w-full h-3 bg-blush rounded-full overflow-hidden mb-6">
+          <div id="quizProgress" class="h-full bg-gradient-to-r from-rosepop to-orangecat rounded-full transition-all duration-300" style="width: 20%"></div>
+        </div>
+        <div id="quizBox">
+          <p id="quizCounter" class="text-xs font-bold text-rosepop mb-1">Pertanyaan 1 dari 5</p>
+          <h3 id="quizQuestion" class="font-display text-lg sm:text-xl font-bold text-[#4a2335] mb-4"></h3>
+          <div id="quizOptions" class="grid gap-3"></div>
+          <div id="quizFeedback" class="hidden mt-4 p-4 rounded-2xl text-sm font-medium bg-[#fff0f5] border border-sakura text-deeppink"></div>
+          <div class="flex justify-end mt-5">
+            <button id="quizNextBtn" class="hidden key-btn bg-gradient-to-r from-rosepop to-deeppink text-white font-display font-semibold px-6 py-2.5 rounded-full shadow-md">Lanjut ➜</button>
+          </div>
+        </div>
+        <div id="quizResult" class="hidden text-center">
+          <div id="certificateCard" class="bg-gradient-to-br from-[#fff5f8] via-white to-[#fff9eb] border-4 border-double border-sakura rounded-[1.8rem] p-6 sm:p-8 shadow-inner">
+            <div class="text-4xl mb-2">🏆🎓💖</div>
+            <h3 class="font-display text-2xl sm:text-3xl font-bold text-deeppink mb-2">Cewek Paling Hebat &amp; Calon Mahasiswa UNAIR 2027</h3>
+            <div class="inline-block bg-blush text-deeppink font-display font-bold text-2xl px-6 py-2 rounded-full">Skor: <span id="quizScore">100</span>/100 ✨</div>
+          </div>
+          <div class="flex flex-wrap justify-center gap-3 mt-5">
+            <button id="downloadCertBtn" class="key-btn bg-gradient-to-r from-rosepop to-deeppink text-white font-display font-semibold px-6 py-2.5 rounded-full shadow-md">📥 Download Sertifikat</button>
+            <button id="quizRestartBtn" class="key-btn bg-white text-deeppink border border-sakura font-display font-semibold px-5 py-2.5 rounded-full shadow-sm">🔄 Main Lagi</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="qr-section" class="max-w-4xl mx-auto px-4 py-8">
+      <div class="glass-card rounded-[2rem] p-6 sm:p-9 text-center">
+        <span class="inline-block bg-blush text-deeppink text-xs font-semibold px-3.5 py-1 rounded-full mb-2">Scan Langsung ke Link Hosting</span>
+        <h2 class="font-display text-2xl sm:text-3xl font-bold text-deeppink mb-4">QR Code Love Pink Buat Kamu 💖</h2>
+        <div class="max-w-md mx-auto flex flex-col sm:flex-row gap-2 mb-6">
+          <input id="qrUrlInput" type="url" value="https://95gwk9yhr8-lgtm.github.io/ucapan-2027/" class="flex-1 px-4 py-2.5 rounded-full border border-sakura bg-white/95 text-sm focus:outline-none focus:ring-2 focus:ring-rosepop" />
+          <button id="updateQrBtn" class="key-btn bg-rosepop text-white font-display font-semibold px-5 py-2.5 rounded-full shadow-sm whitespace-nowrap">Update QR</button>
+        </div>
+        <div id="qrHidden" class="hidden"></div>
+        <div class="flex justify-center mb-6">
+          <div class="bg-white p-3 rounded-[2rem] shadow-lg border-2 border-sakura/60 inline-block">
+            <canvas id="heartQrCanvas" width="320" height="320" class="w-64 h-64 sm:w-72 sm:h-72 block"></canvas>
+          </div>
+        </div>
+        <div class="flex flex-wrap justify-center gap-3">
+          <button id="downloadQrBtn" class="key-btn bg-gradient-to-r from-rosepop to-deeppink text-white font-display font-semibold px-6 py-3 rounded-full shadow-lg">📥 Download QR Love Pink</button>
+          <button id="copyLinkBtn" class="key-btn bg-white text-deeppink border border-sakura font-display font-semibold px-6 py-3 rounded-full shadow-md">🔗 Salin Link</button>
+        </div>
+      </div>
+    </section>
+
+    <footer class="text-center px-4 pt-6 pb-8 text-xs sm:text-sm text-[#7d4960]">
+      <p class="font-display font-semibold text-deeppink text-base mb-1">Happy New Year 2027, Sayangku! 🎉</p>
+      <p>Maaf ya kalau aku masih banyak kurangnya—aku selalu ada buat kamu 🐾💖</p>
+    </footer>
+  </main>
+
+  <div id="lightboxModal" class="fixed inset-0 z-[70] hidden bg-black/80 backdrop-blur-sm flex items-center justify-center p-4" onclick="closeLightbox()">
+    <div class="relative max-w-2xl w-full bg-white rounded-3xl p-3 shadow-2xl" onclick="event.stopPropagation()">
+      <button onclick="closeLightbox()" class="absolute -top-3 -right-3 w-9 h-9 rounded-full bg-deeppink text-white font-bold shadow-lg">✕</button>
+      <img id="lightboxImg" src="" alt="Preview Foto" class="w-full max-h-[75vh] object-contain rounded-2xl mx-auto" />
+      <p id="lightboxCaption" class="text-center font-display text-deeppink text-sm mt-2.5 pb-1"></p>
+    </div>
+  </div>
+
+  <!-- Audio default: lagu.mp3 dari repo -->
+  <audio id="customAudio" src="lagu.mp3" preload="metadata" loop class="hidden"></audio>
+  <div id="musicPlayer" class="fixed bottom-4 right-4 z-40 max-w-[350px]">
+    <div class="glass-card rounded-full pl-2.5 pr-3 py-2 flex items-center gap-2 shadow-xl border border-sakura">
+      <button id="musicToggleBtn" class="key-btn w-10 h-10 rounded-full bg-gradient-to-tr from-rosepop to-goldspark text-white flex items-center justify-center shadow-md shrink-0 text-sm font-bold" aria-label="Play or Pause Music">▶</button>
+      <div class="min-w-0 flex-1">
+        <p id="trackTitle" class="font-display text-xs font-bold text-deeppink truncate">♪ lagu.mp3</p>
+        <p id="trackSub" class="text-[10px] text-[#7d4960] truncate">Lagu Spesial 2027</p>
+      </div>
+      <label class="cursor-pointer text-[11px] bg-blush hover:bg-pink-200 text-deeppink px-2.5 py-1 rounded-full font-bold shrink-0">
+        MP3 <input id="mp3UploadInput" type="file" accept="audio/*" class="hidden" />
+      </label>
+      <div id="eqVisualizer" class="flex items-end gap-0.5 h-5 shrink-0">
+        <span class="eq-bar"></span><span class="eq-bar"></span><span class="eq-bar"></span><span class="eq-bar"></span>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const DEFAULT_SITE_URL = 'https://95gwk9yhr8-lgtm.github.io/ucapan-2027/';
+
+    function showToast(msg, icon = '💖') {
+      const toast = document.getElementById('toast');
+      document.getElementById('toastMsg').textContent = msg;
+      document.getElementById('toastIcon').textContent = icon;
+      toast.classList.remove('opacity-0', '-translate-y-4', 'pointer-events-none');
+      toast.classList.add('opacity-100', 'translate-y-0');
+      setTimeout(() => {
+        toast.classList.add('opacity-0', '-translate-y-4', 'pointer-events-none');
+        toast.classList.remove('opacity-100', 'translate-y-0');
+      }, 2600);
+    }
+
+    function spawnFloatingHeart() {
+      const layer = document.getElementById('heartsLayer');
+      const heart = document.createElement('div');
+      const icons = ['💖', '💗', '💕', '🌸', '✨', '🧡'];
+      heart.className = 'floating-heart';
+      heart.textContent = icons[Math.floor(Math.random() * icons.length)];
+      heart.style.left = Math.random() * 100 + 'vw';
+      heart.style.fontSize = (14 + Math.random() * 16) + 'px';
+      const duration = 7 + Math.random() * 6;
+      heart.style.animationDuration = duration + 's';
+      layer.appendChild(heart);
+      setTimeout(() => heart.remove(), duration * 1000);
+    }
+    setInterval(spawnFloatingHeart, 900);
+
+    const canvas = document.getElementById('fireworksCanvas');
+    const ctx = canvas.getContext('2d');
+    let particles = [];
+    function resizeCanvas() { canvas.width = window.innerWidth; canvas.height = window.innerHeight; }
+    window.addEventListener('resize', resizeCanvas);
+    resizeCanvas();
+
+    const fireworkColors = ['#ffb3c6', '#ff4d8d', '#ffb703', '#ff924c', '#ffd6ba', '#c9184a', '#ffe066'];
+    function createBurst(x, y, count = 42, isConfetti = false) {
+      for (let i = 0; i < count; i++) {
+        const angle = (Math.PI * 2 * i) / count + (Math.random() - 0.5) * 0.3;
+        const speed = isConfetti ? (3 + Math.random() * 7) : (2 + Math.random() * 5.5);
+        particles.push({
+          x, y, vx: Math.cos(angle) * speed, vy: Math.sin(angle) * speed - (isConfetti ? 2.5 : 0),
+          life: 1, decay: 0.012 + Math.random() * 0.015,
+          size: isConfetti ? (5 + Math.random() * 5) : (2.5 + Math.random() * 3.5),
+          color: fireworkColors[Math.floor(Math.random() * fireworkColors.length)],
+          gravity: isConfetti ? 0.14 : 0.06, isConfetti,
+        });
+      }
+    }
+    function animateParticles() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      for (let i = particles.length - 1; i >= 0; i--) {
+        const p = particles[i];
+        p.x += p.vx; p.y += p.vy; p.vy += p.gravity; p.vx *= 0.985; p.life -= p.decay;
+        if (p.life <= 0) { particles.splice(i, 1); continue; }
+        ctx.save(); ctx.globalAlpha = p.life; ctx.fillStyle = p.color;
+        if (p.isConfetti) { ctx.translate(p.x, p.y); ctx.rotate(p.life * 6); ctx.fillRect(-p.size / 2, -p.size / 2, p.size, p.size * 0.6); }
+        else { ctx.beginPath(); ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2); ctx.fill(); }
+        ctx.restore();
+      }
+      requestAnimationFrame(animateParticles);
+    }
+    animateParticles();
+
+    document.addEventListener('click', (e) => {
+      const mainVisible = !document.getElementById('mainContent').classList.contains('hidden');
+      if (mainVisible && !e.target.closest('button, a, label, input')) createBurst(e.clientX, e.clientY, 26, false);
+    });
+
+    const CORRECT_PIN = '250526';
+    let enteredPin = '';
+    const pinDots = document.querySelectorAll('#pinDots span');
+    const lockCard = document.getElementById('lockCard');
+    const lockMessage = document.getElementById('lockMessage');
+
+    document.getElementById('hintToggleBtn').addEventListener('click', () => document.getElementById('hintText').classList.toggle('hidden'));
+    function updatePinDots() {
+      pinDots.forEach((dot, idx) => {
+        dot.classList.toggle('bg-deeppink', idx < enteredPin.length);
+        dot.classList.toggle('scale-110', idx < enteredPin.length);
+        dot.classList.toggle('bg-white/60', idx >= enteredPin.length);
+      });
+    }
+    function setCatMood(happy) {
+      document.getElementById('catEyesHappy').classList.toggle('hidden', !happy);
+      document.getElementById('catEyesSad').classList.toggle('hidden', happy);
+      document.getElementById('catMouthHappy').classList.toggle('hidden', !happy);
+      document.getElementById('catMouthSad').classList.toggle('hidden', happy);
+    }
+    function checkPin() {
+      if (enteredPin === CORRECT_PIN) {
+        setCatMood(true);
+        lockMessage.innerHTML = 'Yeayyy bener!! Membuka kejutan 2027 buat kamu... 🎉💖';
+        createBurst(window.innerWidth / 2, window.innerHeight / 2, 75, true);
+        setTimeout(() => {
+          document.getElementById('lockScreen').classList.add('hidden');
+          document.getElementById('mainContent').classList.remove('hidden');
+          startTypingSubtitle();
+          loadSavedPhotos();
+          initQRInput();
+        }, 600);
+      } else {
+        setCatMood(false);
+        lockMessage.innerHTML = 'Kode belum tepat, coba cek petunjuk rahasianya yaa! 😼';
+        lockCard.classList.add('animate-shake');
+        setTimeout(() => { lockCard.classList.remove('animate-shake'); enteredPin = ''; updatePinDots(); }, 500);
+        setTimeout(() => setCatMood(true), 1800);
+      }
+    }
+    document.querySelectorAll('[data-num]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        if (enteredPin.length < 6) { enteredPin += btn.dataset.num; updatePinDots(); if (enteredPin.length === 6) setTimeout(checkPin, 180); }
+      });
+    });
+    document.getElementById('pinClear').addEventListener('click', () => { enteredPin = ''; updatePinDots(); setCatMood(true); });
+    document.getElementById('pinBack').addEventListener('click', () => { enteredPin = enteredPin.slice(0, -1); updatePinDots(); });
+
+    const catQuotes = [
+      'Kamu anak pertama paling kuat! Jangan lupa tarik napas ya 🐾',
+      'Kalau lagi gak semangat, aku selalu ada buat kamu 💖',
+      'UNAIR 2027 udah nungguin kamu pakai almamater biru-emas! 🎓',
+      'Maaf ya kalau aku masih banyak kurangnya, tapi sayangku full! 🧡',
+    ];
+    let catIdx = 0;
+    document.getElementById('interactiveCatBtn').addEventListener('click', (e) => {
+      catIdx = (catIdx + 1) % catQuotes.length;
+      document.getElementById('catSpeech').textContent = catQuotes[catIdx];
+      const r = e.currentTarget.getBoundingClientRect();
+      createBurst(r.left + r.width / 2, r.top + r.height / 2, 24, true);
+    });
+
+    const subtitleText = 'Apresiasi untuk anak pertama yang hebat, dukungan penuh ke UNAIR, 3 polaroid kenangan, & janji aku selalu ada buat kamu. ✨';
+    function startTypingSubtitle() {
+      const el = document.getElementById('typingSubtitle');
+      el.textContent = '';
+      let i = 0;
+      const t = setInterval(() => { el.textContent += subtitleText.charAt(i++); if (i >= subtitleText.length) clearInterval(t); }, 30);
+    }
+    document.getElementById('burstFireworkBtn').addEventListener('click', () => {
+      createBurst(window.innerWidth * 0.3, window.innerHeight * 0.3, 45, false);
+      createBurst(window.innerWidth * 0.7, window.innerHeight * 0.25, 45, false);
+      createBurst(window.innerWidth * 0.5, window.innerHeight * 0.45, 55, true);
+      showToast('Kembang api 2027 meluncur!', '🎆');
+    });
+
+    const slots = ['slot1', 'slot2', 'slot3'];
+    const defaultPhotos = { slot1: 'foto-berdua.JPG', slot2: 'foto-dia.PNG', slot3: 'foto-2027.JPG' };
+    const slotCaptions = {
+      slot1: '1. Kita Berdua — Tetap saling dukung di 2027 💖',
+      slot2: '2. Versi Terbaik Kamu — Anak pertama paling kuat 🌸',
+      slot3: '3. Menuju 2027 & UNAIR — Semangat ke kampus impian 🎓',
+    };
+    function loadSavedPhotos() {
+      slots.forEach(slot => {
+        const img = document.getElementById('img-' + slot);
+        const ph = document.getElementById('placeholder-' + slot);
+        const saved = localStorage.getItem('unair2027_v2_' + slot);
+        img.onload = () => ph.classList.add('hidden');
+        img.onerror = () => { if (!localStorage.getItem('unair2027_v2_' + slot)) ph.classList.remove('hidden'); };
+        img.src = saved || defaultPhotos[slot];
+      });
+    }
+    document.querySelectorAll('input[type="file"][data-slot]').forEach(input => {
+      input.addEventListener('change', (e) => {
+        const file = e.target.files && e.target.files[0];
+        if (!file) return;
+        const slot = input.dataset.slot;
+        const reader = new FileReader();
+        reader.onload = () => {
+          try { localStorage.setItem('unair2027_v2_' + slot, reader.result); } catch (e) {}
+          document.getElementById('img-' + slot).src = reader.result;
+          document.getElementById('placeholder-' + slot).classList.add('hidden');
+          showToast('Foto berhasil dipasang!', '📸');
+        };
+        reader.readAsDataURL(file);
+      });
+    });
+    document.getElementById('resetPhotosBtn').addEventListener('click', () => {
+      slots.forEach(slot => localStorage.removeItem('unair2027_v2_' + slot));
+      loadSavedPhotos();
+      showToast('Foto di-reset ke file repo', '🔄');
+    });
+    function openLightbox(slot) {
+      const img = document.getElementById('img-' + slot);
+      if (!document.getElementById('placeholder-' + slot).classList.contains('hidden')) return;
+      document.getElementById('lightboxImg').src = img.src;
+      document.getElementById('lightboxCaption').textContent = slotCaptions[slot];
+      document.getElementById('lightboxModal').classList.remove('hidden');
+    }
+    function closeLightbox() { document.getElementById('lightboxModal').classList.add('hidden'); }
+
+    const boostMessages = [
+      'Satu soal selesai = satu langkah lebih dekat ke almamater UNAIR! 💙',
+      'Kalau kamu lagi gak semangat, aku selalu ada buat kamu. Istirahat dulu ya 🧡',
+      'Anak pertama itu hebat, tapi kamu juga berhak istirahat tanpa rasa bersalah 🌸',
+      '2027 bakal jadi tahun pembuktian kamu di Universitas Airlangga! 🎓',
+    ];
+    let boostIdx = 0;
+    document.getElementById('boostBtn').addEventListener('click', (e) => {
+      boostIdx = (boostIdx + 1) % boostMessages.length;
+      document.getElementById('boostText').textContent = boostMessages[boostIdx];
+      const r = e.currentTarget.getBoundingClientRect();
+      createBurst(r.left + r.width / 2, r.top, 30, true);
+    });
+
+    const quizData = [
+      { q: 'Siapa anak pertama paling kuat yang berhasil melewati 2026?', options: ['Kamu dong 💖', 'Kucing oren', 'Tetangga sebelah', 'Semua salah'], fb: 'Betul! Kamu luar biasa banget 🌸' },
+      { q: 'Kampus impian yang siap menyambut kamu di 2027?', options: ['Universitas Airlangga (UNAIR) 🎓', 'Planet Mars', 'Kampus tidur', 'Pulau rahasia'], fb: 'Aamiin! Semoga lolos UNAIR 2027! 💙💛' },
+      { q: 'Kalau kamu lagi gak semangat, siapa yang selalu ada buat kamu?', options: ['Aku selalu ada buat kamu 🧡', 'Alarm HP', 'Tugas numpuk', 'Kopi dingin'], fb: 'Selalu! Kapan pun kamu butuh 💌' },
+      { q: 'Apa yang paling pengen aku sampaikan di pergantian tahun ini?', options: ['Maaf ya kalau aku masih banyak kurangnya 🥺', 'Besok ulangan lagi', 'Jangan lupa bayar kos', 'Lupa password'], fb: 'Maaf ya sayang, aku terus belajar jadi lebih baik 💖' },
+      { q: 'Siap menyambut 2027 dengan senyum & doa terbaik?', options: ['Siap banget! 🎉', 'Masih ngantuk', 'Minta kembang api lagi', 'Peluk dulu'], fb: 'Gas 2027! Sertifikat kamu terbuka ✨' },
+    ];
+    let qIdx = 0, qScore = 0, qAnswered = false;
+    function renderQuiz() {
+      const item = quizData[qIdx]; qAnswered = false;
+      document.getElementById('quizCounter').textContent = `Pertanyaan ${qIdx + 1} dari ${quizData.length}`;
+      document.getElementById('quizProgress').style.width = `${((qIdx + 1) / quizData.length) * 100}%`;
+      document.getElementById('quizQuestion').textContent = item.q;
+      const box = document.getElementById('quizOptions'); box.innerHTML = '';
+      document.getElementById('quizFeedback').classList.add('hidden');
+      document.getElementById('quizNextBtn').classList.add('hidden');
+      item.options.forEach((opt, i) => {
+        const btn = document.createElement('button');
+        btn.className = 'key-btn text-left w-full p-3.5 rounded-2xl bg-white/90 hover:bg-blush border border-sakura/50 text-sm sm:text-base font-medium';
+        btn.textContent = opt;
+        btn.addEventListener('click', () => {
+          if (qAnswered) return; qAnswered = true; if (i === 0) qScore += 20;
+          btn.classList.add('bg-rosepop', 'text-white', 'border-deeppink');
+          const fb = document.getElementById('quizFeedback'); fb.textContent = item.fb; fb.classList.remove('hidden');
+          document.getElementById('quizNextBtn').classList.remove('hidden');
+        });
+        box.appendChild(btn);
+      });
+    }
+    document.getElementById('quizNextBtn').addEventListener('click', () => {
+      qIdx++;
+      if (qIdx < quizData.length) renderQuiz();
+      else {
+        document.getElementById('quizScore').textContent = qScore;
+        document.getElementById('quizBox').classList.add('hidden');
+        document.getElementById('quizResult').classList.remove('hidden');
+        createBurst(window.innerWidth / 2, window.innerHeight * 0.4, 60, true);
+      }
+    });
+    document.getElementById('quizRestartBtn').addEventListener('click', () => {
+      qIdx = 0; qScore = 0;
+      document.getElementById('quizResult').classList.add('hidden');
+      document.getElementById('quizBox').classList.remove('hidden');
+      renderQuiz();
+    });
+    document.getElementById('downloadCertBtn').addEventListener('click', () => {
+      const c = document.createElement('canvas'); c.width = 900; c.height = 560; const g = c.getContext('2d');
+      const grad = g.createLinearGradient(0, 0, 900, 560); grad.addColorStop(0, '#fff0f5'); grad.addColorStop(0.5, '#ffffff'); grad.addColorStop(1, '#fff5e6');
+      g.fillStyle = grad; g.fillRect(0, 0, 900, 560); g.strokeStyle = '#ff4d8d'; g.lineWidth = 10; g.strokeRect(24, 24, 852, 512);
+      g.fillStyle = '#0b4a91'; g.font = 'bold 20px sans-serif'; g.textAlign = 'center'; g.fillText('SERTIFIKAT SPESIAL TAHUN BARU 2027', 450, 110);
+      g.fillStyle = '#c9184a'; g.font = 'bold 38px sans-serif'; g.fillText('Cewek Paling Hebat & Calon Mahasiswa UNAIR 2027', 450, 220);
+      g.fillStyle = '#ff4d8d'; g.font = 'bold 30px sans-serif'; g.fillText('Skor Kuis: ' + qScore + '/100  💖🎓', 450, 420);
+      const a = document.createElement('a'); a.download = 'Sertifikat-UNAIR-2027.png'; a.href = c.toDataURL('image/png'); a.click();
+    });
+    renderQuiz();
+
+    function initQRInput() {
+      const input = document.getElementById('qrUrlInput');
+      const savedUrl = localStorage.getItem('unair2027_qr_url') || DEFAULT_SITE_URL;
+      input.value = savedUrl;
+      generateHeartQRCode(savedUrl);
+    }
+    document.getElementById('updateQrBtn').addEventListener('click', () => {
+      const val = document.getElementById('qrUrlInput').value.trim();
+      if (!val) return;
+      localStorage.setItem('unair2027_qr_url', val);
+      generateHeartQRCode(val);
+      showToast('QR Love Pink diperbarui!', '💖');
+    });
+    function generateHeartQRCode(targetUrl) {
+      const qrHidden = document.getElementById('qrHidden'); qrHidden.innerHTML = '';
+      new QRCode(qrHidden, { text: targetUrl, width: 200, height: 200, colorDark: '#c9184a', colorLight: '#ffffff', correctLevel: QRCode.CorrectLevel.H });
+      setTimeout(() => {
+        const srcCanvas = qrHidden.querySelector('canvas');
+        const outCanvas = document.getElementById('heartQrCanvas');
+        const octx = outCanvas.getContext('2d');
+        const W = outCanvas.width, H = outCanvas.height;
+        octx.clearRect(0, 0, W, H); octx.fillStyle = '#fff5f8'; octx.fillRect(0, 0, W, H);
+        function traceHeart(context, cx, cy, size) {
+          context.beginPath();
+          const topCurveHeight = size * 0.3;
+          context.moveTo(cx, cy + topCurveHeight);
+          context.bezierCurveTo(cx, cy, cx - size / 2, cy, cx - size / 2, cy + topCurveHeight);
+          context.bezierCurveTo(cx - size / 2, cy + (size + topCurveHeight) / 2, cx, cy + (size + topCurveHeight) / 1.45, cx, cy + size);
+          context.bezierCurveTo(cx, cy + (size + topCurveHeight) / 1.45, cx + size / 2, cy + (size + topCurveHeight) / 2, cx + size / 2, cy + topCurveHeight);
+          context.bezierCurveTo(cx + size / 2, cy, cx, cy, cx, cy + topCurveHeight);
+          context.closePath();
+        }
+        traceHeart(octx, W / 2, 16, 288); octx.fillStyle = '#ffb3c6'; octx.fill(); octx.lineWidth = 6; octx.strokeStyle = '#ff4d8d'; octx.stroke();
+        traceHeart(octx, W / 2, 34, 250); octx.fillStyle = '#ffffff'; octx.fill();
+        if (srcCanvas) octx.drawImage(srcCanvas, (W - 148) / 2, 86, 148, 148);
+        octx.fillStyle = '#c9184a'; octx.font = 'bold 13px Fredoka, sans-serif'; octx.textAlign = 'center'; octx.fillText('SCAN ME • HAPPY 2027 💖', W / 2, H - 14);
+      }, 120);
+    }
+    document.getElementById('downloadQrBtn').addEventListener('click', () => {
+      const link = document.createElement('a'); link.download = 'QR-Love-Pink-Tahun-Baru-2027.png';
+      link.href = document.getElementById('heartQrCanvas').toDataURL('image/png'); link.click();
+    });
+    document.getElementById('copyLinkBtn').addEventListener('click', () => {
+      navigator.clipboard?.writeText(document.getElementById('qrUrlInput').value || DEFAULT_SITE_URL);
+      showToast('Link berhasil disalin!', '🔗');
+    });
+
+    const customAudio = document.getElementById('customAudio');
+    let isPlaying = false;
+    customAudio.addEventListener('error', () => {
+      document.getElementById('trackSub').textContent = 'lagu.mp3 belum ditemukan di repo';
+    });
+    document.getElementById('musicToggleBtn').addEventListener('click', () => {
+      const btn = document.getElementById('musicToggleBtn');
+      const eq = document.getElementById('eqVisualizer');
+      if (!isPlaying) {
+        customAudio.play().then(() => {
+          isPlaying = true; btn.textContent = '⏸'; eq.classList.add('eq-playing');
+          showToast('Memutar lagu.mp3!', '🎵');
+        }).catch(() => {
+          showToast('Cek file lagu.mp3 di repo atau upload MP3', '⚠️');
+        });
+      } else {
+        customAudio.pause(); isPlaying = false; btn.textContent = '▶'; eq.classList.remove('eq-playing');
+      }
+    });
+    document.getElementById('mp3UploadInput').addEventListener('change', (e) => {
+      const file = e.target.files && e.target.files[0];
+      if (!file) return;
+      customAudio.src = URL.createObjectURL(file);
+      customAudio.play().catch(() => {});
+      isPlaying = true;
+      document.getElementById('trackTitle').textContent = '♪ ' + file.name.replace(/\.[^/.]+$/, '');
+      document.getElementById('trackSub').textContent = 'Lagu MP3 Pilihanmu';
+      document.getElementById('musicToggleBtn').textContent = '⏸';
+      document.getElementById('eqVisualizer').classList.add('eq-playing');
+    });
+  </script>
+</body>
+</html>
